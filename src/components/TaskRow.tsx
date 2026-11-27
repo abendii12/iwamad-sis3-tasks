@@ -1,0 +1,68 @@
+import { Pressable, StyleSheet, Text, View } from 'react-native';
+import type { Task } from '../data/tasks';
+
+type TaskRowProps = {
+  task: Task;
+  onPress: () => void;
+  onToggleDone: () => void;
+  onDelete: () => void;
+};
+
+export default function TaskRow({ task, onPress, onToggleDone }: TaskRowProps) {
+  return (
+    <Pressable
+      onPress={onPress}
+      onLongPress={onToggleDone}
+      style={({ pressed }) => [styles.card, pressed && styles.cardPressed]}
+    >
+      <View style={styles.row}>
+        <Text style={[styles.title, task.done && styles.titleDone]}>{task.title}</Text>
+        {task.done && <Text style={styles.doneBadge}>✓ Done</Text>}
+      </View>
+      <Text style={styles.meta}>Priority: {task.priority}</Text>
+    </Pressable>
+  );
+}
+
+const styles = StyleSheet.create({
+  card: {
+    minHeight: 44,
+    justifyContent: 'center',
+    padding: 16,
+    marginBottom: 12,
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: '#99e6d8',
+    backgroundColor: '#fff',
+  },
+  cardPressed: {
+    backgroundColor: '#ccfbf1',
+    borderColor: '#0f766e',
+  },
+  row: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: 8,
+  },
+  title: {
+    flex: 1,
+    fontSize: 18,
+    fontWeight: '600',
+    color: '#134e4a',
+  },
+  titleDone: {
+    color: '#4b6b68',
+    textDecorationLine: 'line-through',
+  },
+  doneBadge: {
+    fontSize: 14,
+    fontWeight: '600',
+    color: '#0f766e',
+  },
+  meta: {
+    fontSize: 14,
+    color: '#4b6b68',
+    marginTop: 4,
+  },
+});
